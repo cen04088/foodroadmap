@@ -16,5 +16,7 @@ export const BROADCAST_IMAGES: Record<string, string> = {
 };
 
 export function getBroadcastImage(name: string): string | null {
-  return BROADCAST_IMAGES[name] ?? null;
+  const path = BROADCAST_IMAGES[name];
+  // GitHub Pages 하위 경로(basePath)에서도 public/ 이미지가 열리도록 접두사를 붙인다.
+  return path ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}` : null;
 }
