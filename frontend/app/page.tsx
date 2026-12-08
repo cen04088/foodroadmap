@@ -496,7 +496,7 @@ function HomeContent() {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               ref={logoRef}
-              src="/logo.png"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/logo.png`}
               alt="맛집로드"
               className="h-auto w-24 sm:h-8 sm:w-auto"
               onError={() => setLogoFailed(true)}
