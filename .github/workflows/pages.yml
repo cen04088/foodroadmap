@@ -34,7 +34,8 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
+      # lock 파일에 리눅스 전용 선택 의존성(@emnapi)이 빠져 있어 npm ci 대신 install을 쓴다
+      - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
